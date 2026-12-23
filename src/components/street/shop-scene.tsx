@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Shot } from "@/content/shops";
+import type { Shot } from "@/content/projects";
 import type { ShopSlug } from "@/street/layout";
 import { useStreet } from "./street-provider";
-import { Viewer } from "./viewer";
+import { Viewer } from "../viewer";
 import css from "./shop-scene.module.css";
 
 /** Walks the camera into the shop, and swaps the picture on its screen. */

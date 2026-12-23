@@ -22,7 +22,7 @@ const types = {
 
 /**
  * A Windows build nests Next's prefetch files in folders, while the page asks
- * for them with dots: __next.shop.$d$slug.__PAGE__.txt.
+ * for them with dots: __next.street.$d$slug.__PAGE__.txt.
  */
 const nested = (path) => path.replace(/__next\.(.+)\.txt$/, (_, parts) => `__next.${parts.replaceAll(".", "/")}.txt`);
 
@@ -41,4 +41,4 @@ createServer(async (req, res) => {
   const zip = /text|svg/.test(type) && /gzip/.test(req.headers["accept-encoding"] ?? "");
   res.writeHead(status, { "content-type": type, ...(zip && { "content-encoding": "gzip" }) });
   res.end(zip ? gzipSync(body) : body);
-}).listen(port, () => console.log(`Street is open at http://localhost:${port}`));
+}).listen(port, () => console.log(`Portfolio is open at http://localhost:${port}`));

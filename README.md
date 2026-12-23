@@ -1,8 +1,11 @@
-# Abudora Street
+# Portfolio
 
-My portfolio, built as a shopping street in Lahore. You scroll to walk along it, and every shop is a piece of software I made.
+Two versions of my portfolio in one site, reading from the same content.
 
 **[abudora.netlify.app](https://abudora.netlify.app)**
+
+- **The front page** shows my seven strongest projects, my background, and how to reach me. Each project has its own page at `/work/`.
+- **Abudora Street**, at `/street/`, is a 3D shopping street in Lahore. You scroll to walk along it, and every shop is a piece of software I made. None of its code loads unless you go there.
 
 ## What is on the street
 
@@ -21,7 +24,7 @@ The light follows the real time in Lahore, including today's sunrise and sunset.
 | Site | Next.js 16 as a static export, React 19, TypeScript, CSS modules |
 | Street | three.js, with every building, prop and kite modelled in code |
 | Signs and shutters | HTML and SVG in `art/`, painted to WebP by a script |
-| Lettering | Lalezar and Anek Latin on the page, plus Noto Nastaliq Urdu on the signs |
+| Lettering | Anek Latin everywhere, Lalezar on the street, and Noto Nastaliq Urdu on the signs |
 
 There are no model files. Each building is merged into a few meshes with colours stored on the vertices, so the whole street draws in about 40 calls and runs on integrated graphics. The camera uses lens shift, the way an architect's camera does, so the walls stay upright.
 
@@ -42,16 +45,19 @@ npm run dev
 | `npm run preview` | Builds, then serves `out/` on port 3000. Faster than dev |
 | `npm run check` | House style, lint and types |
 | `npm run paint` | Repaints the signs in `public/street/`. Needs Microsoft Edge. Add an id to repaint just that one |
-| `npm run crop` | Cuts the close-ups shown in the shops from the full screenshots in `public/shots/` |
+| `npm run crop` | Cuts the close-ups from the full screenshots in `public/shots/` |
 
 ## Where things are
 
 ```
-art/              sign, shutter and poster artwork
-scripts/          the sign painter and house style checks
-src/content/      project copy and the directory
-src/street/       the 3D scene
-src/components/   the page around it
+art/                     sign, shutter and poster artwork
+scripts/                 the sign painter, screenshot cropper and house style checks
+src/content/             project copy, the front page picks and my background
+src/components/site/     the front page and project pages
+src/components/street/   the page around the 3D scene
+src/street/              the 3D scene
 ```
 
-To add a shop, put its slug in `src/street/layout.ts`, its look in `src/street/buildings.ts`, its sign in `art/signs.js` and its story in `src/content/shops.ts`.
+To change what the front page shows, edit `src/content/featured.ts`.
+
+To add a shop, put its slug in `src/street/layout.ts`, its look in `src/street/buildings.ts`, its sign in `art/signs.js` and its story in `src/content/projects.ts`.

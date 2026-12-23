@@ -9,12 +9,13 @@
   --tar: #25292e;
   --soot: #1a1c20;
 
+  --gutter: clamp(20px, 4.4vw, 84px);
   --bumper: 72px;
   --step: 92svh;
 
   color-scheme: light;
-  accent-color: var(--red);
-  scrollbar-color: var(--yellow) var(--green);
+  accent-color: var(--green);
+  scrollbar-color: #0b4636 #dfe9e4;
 }
 
 @media (max-width: 860px) {
@@ -32,7 +33,7 @@
 }
 
 html {
-  background: #8fb9cf;
+  background: #fff;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -47,9 +48,8 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-sign), "Segoe UI Black", sans-serif;
-  font-weight: 400;
-  line-height: 0.95;
+  font-weight: 700;
+  line-height: 1;
   text-wrap: balance;
 }
 
@@ -86,23 +86,6 @@ img {
 ::selection {
   background: var(--yellow);
   color: var(--soot);
-}
-
-::-webkit-scrollbar {
-  width: 14px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--green);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--yellow);
-  border: 3px solid var(--green);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #ffd95a;
 }
 
 .sr-only {

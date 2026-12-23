@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { StreetEngine, Target } from "@/street/engine";
 import type { ShopSlug } from "@/street/layout";
-import { FIRST_SHOTS } from "@/content/shops";
+import { FIRST_SHOTS } from "@/content/projects";
 import css from "./street-provider.module.css";
 
 /** closed: still loading behind the shutter. flat: no WebGL, plain pictures instead. */

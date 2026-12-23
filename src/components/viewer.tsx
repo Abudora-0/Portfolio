@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Shot } from "@/content/shops";
+import type { Shot } from "@/content/projects";
 import css from "./viewer.module.css";
 
 interface ViewerProps {

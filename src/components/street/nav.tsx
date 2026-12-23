@@ -6,9 +6,9 @@ import css from "./nav.module.css";
 export function Nav({ back }: { back?: ShopSlug }) {
   return (
     <nav className={css.plates} aria-label="Main">
-      {back ? <Link href={`/#${back}`}>Back to the street</Link> : <Link href="/#start">Abudora</Link>}
-      <Link href="/#projects">All projects</Link>
-      <Link href="/#chai">Contact</Link>
+      {back ? <Link href={`/street/#${back}`}>Back to the street</Link> : <Link href="/">Leave the street</Link>}
+      <Link href="/street/#projects">All projects</Link>
+      <Link href="/street/#chai">Contact</Link>
     </nav>
   );
 }

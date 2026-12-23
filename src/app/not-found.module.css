@@ -1,24 +1,29 @@
 .page {
   min-height: 100svh;
-  display: grid;
-  place-items: end start;
-  padding: 100px clamp(16px, 4.4vw, 84px) 12vh;
+  background: #0b4636;
+  color: #fff;
 }
 
-.card {
-  max-width: 460px;
-  padding: 28px 30px 26px;
-  background: var(--yellow);
-  border: 8px solid var(--soot);
-  box-shadow: 0 16px 24px #0006;
-  font-weight: 500;
+.text {
+  padding: 12vh var(--gutter) 60px;
+  font-size: 1.3rem;
 }
 
-.card h1 {
-  margin-bottom: 14px;
-  font-size: clamp(3.2rem, 7vw, 5rem);
+.text h1 {
+  max-width: 8em;
+  margin-bottom: 0.35em;
+  font-size: clamp(3.2rem, 9vw, 8.4rem);
+  font-weight: 750;
+  font-stretch: 84%;
+  letter-spacing: -0.035em;
+  line-height: 0.86;
 }
 
-.card p + p {
-  margin-top: 0.8em;
+.text a {
+  font-weight: 650;
+  text-underline-offset: 5px;
+}
+
+.text a:hover {
+  color: var(--yellow);
 }

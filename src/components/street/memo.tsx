@@ -1,13 +1,13 @@
 import Link from "next/link";
-import type { Shop } from "@/content/shops";
-import { SHOPS } from "@/content/shops";
+import type { Project } from "@/content/projects";
+import { PROJECTS } from "@/content/projects";
 import { Nav } from "./nav";
 import { ShopScene } from "./shop-scene";
 import css from "./memo.module.css";
 
 /** A project page, written up as the shop's cash memo. */
-export function Memo({ shop }: { shop: Shop }) {
-  const next = SHOPS[(SHOPS.indexOf(shop) + 1) % SHOPS.length];
+export function Memo({ shop }: { shop: Project }) {
+  const next = PROJECTS[(PROJECTS.indexOf(shop) + 1) % PROJECTS.length];
   const sign = (slug: string) => (slug === "hidayah" ? "/street/band-hidayah.webp" : `/street/sign-${slug}.webp`);
   return (
     <main id="main" className={css.page} style={{ "--paper": shop.paper, "--ink": shop.ink } as React.CSSProperties}>
@@ -61,7 +61,7 @@ export function Memo({ shop }: { shop: Shop }) {
         </p>
       </article>
 
-      <Link href={`/shop/${next.slug}/`} className={css.next}>
+      <Link href={`/street/${next.slug}/`} className={css.next}>
         <span>Next door</span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={sign(next.slug)} alt={`${next.name}, ${next.trade}`} width={1400} height={300} loading="lazy" />

@@ -1,0 +1,84 @@
+/* Every title bar stays in view, so the pile doubles as a list. */
+.stack {
+  --bar: 36px;
+  --shift: 22px;
+  --width: calc(100% - var(--shift) * 6);
+  position: relative;
+  display: grid;
+  padding: 0 calc(var(--shift) * 6) calc(var(--bar) * 6) 0;
+  list-style: none;
+}
+
+.window {
+  grid-area: 1 / 1;
+  z-index: var(--place);
+  transform: translate(calc(var(--place) * var(--shift)), calc(var(--place) * var(--bar)));
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 -1px 0 #0002, 0 18px 40px -8px #0008;
+  transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.25, 1);
+  animation: arrive 0.5s calc(var(--place) * 60ms) cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 46px;
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  height: var(--bar);
+  padding: 7px 14px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.bar b {
+  font-weight: 750;
+  font-size: 1.12rem;
+}
+
+.bar span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.bar[aria-pressed="false"]:hover {
+  background: #fff8;
+}
+
+.bar[aria-pressed="true"] {
+  cursor: default;
+}
+
+.view {
+  display: block;
+  padding: 0 5px 5px;
+}
+
+.view img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top left;
+}
+
+@media (max-width: 860px) {
+  .stack {
+    --shift: 7px;
+  }
+
+  .bar {
+    padding-inline: 11px;
+  }
+}

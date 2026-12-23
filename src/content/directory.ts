@@ -1,4 +1,4 @@
-import { SHOPS } from "./shops";
+import { PROJECTS } from "./projects";
 
 export interface Entry {
   name: string;
@@ -12,11 +12,11 @@ export interface Entry {
 
 const github = (repo: string) => `https://github.com/Abudora-0/${repo}`;
 
-const shops: Entry[] = SHOPS.map((s) => ({
+const shops: Entry[] = PROJECTS.map((s) => ({
   name: s.name,
   line: s.line,
   kind: s.kind === "Windows app" ? "windows" : "web",
-  page: `/shop/${s.slug}/`,
+  page: `/street/${s.slug}/`,
   site: s.site,
   repo: s.repo,
 }));

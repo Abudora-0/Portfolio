@@ -1,6 +1,6 @@
 "use client";
 
-import { SHOPS, shopBySlug } from "@/content/shops";
+import { PROJECTS, projectBySlug } from "@/content/projects";
 import { STOPS, type StopId } from "@/street/layout";
 import { HourControl } from "./hour-control";
 import css from "./bumper.module.css";
@@ -12,7 +12,7 @@ const OTHERS: Partial<Record<StopId, [label: string, color: string]>> = {
 };
 
 const plate = (id: StopId): [string, string] => {
-  const shop = shopBySlug(id);
+  const shop = projectBySlug(id);
   return shop ? [shop.name, shop.sign] : OTHERS[id]!;
 };
 
@@ -21,7 +21,7 @@ export function Bumper({ active, goTo }: { active: number; goTo: (index: number)
   return (
     <div className={css.bumper}>
       <i className={css.fringe} />
-      <nav className={css.map} aria-label={`Map of the street, ${SHOPS.length} shops`}>
+      <nav className={css.map} aria-label={`Map of the street, ${PROJECTS.length} shops`}>
         <Rickshaw />
         {STOPS.map((s, i) => {
           const [label, color] = plate(s.id);

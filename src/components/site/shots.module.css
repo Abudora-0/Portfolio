@@ -1,0 +1,46 @@
+.shots {
+  padding-inline: var(--gutter);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tabs button {
+  padding: 9px 18px 7px;
+  border: 0;
+  background: #ffffff1f;
+  color: #fff;
+  font-weight: 650;
+}
+
+.tabs button:hover {
+  background: #ffffff3d;
+}
+
+.tabs button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  padding: 6px;
+  border: 0;
+  background: var(--paper);
+  box-shadow: 0 24px 60px #0005;
+  cursor: zoom-in;
+}
+
+.picture img {
+  width: 100%;
+}
+
+@media (max-width: 560px) {
+  .tabs button {
+    flex: 1 1 40%;
+  }
+}

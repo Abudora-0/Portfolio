@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Nav } from "@/components/nav";
+import { Header } from "@/components/site/header";
 import css from "./not-found.module.css";
 
-export const metadata: Metadata = { title: "Shop not found" };
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <main id="main" className={css.page}>
-      <Nav />
-      <div className={css.card}>
-        <h1>No such shop</h1>
-        <p>There is nothing at this address. It may have been renamed or taken down.</p>
+    <div className={css.page}>
+      <Header />
+      <main id="main" className={css.text}>
+        <h1>Nothing at this address</h1>
+        <p>The page may have been renamed or taken down.</p>
         <p>
-          <Link href="/">Walk back to the start of the street</Link>, or <Link href="/#projects">look through all projects</Link>.
+          <Link href="/">Go to the front page</Link>, or <Link href="/street/#projects">look through all my projects</Link>.
         </p>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

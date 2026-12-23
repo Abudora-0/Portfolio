@@ -8,7 +8,7 @@ export interface Shot {
   label: string;
 }
 
-export interface Shop {
+export interface Project {
   slug: ShopSlug;
   name: string;
   /** What the sign says it sells. */
@@ -33,7 +33,7 @@ export interface Shop {
 const github = (repo: string) => `https://github.com/Abudora-0/${repo}`;
 const shots = (slug: ShopSlug, ...labels: [number, string][]) => labels.map(([n, label]): Shot => ({ src: `/shots/${slug}/${n}.webp`, close: `/shots/${slug}/${n}-close.webp`, label }));
 
-export const SHOPS: Shop[] = [
+export const PROJECTS: Project[] = [
   {
     slug: "quadra",
     name: "Quadra",
@@ -348,10 +348,11 @@ export const SHOPS: Shop[] = [
     particulars: [
       ["Made for", "UET Lahore students"],
       ["Exam bar line", "75% attendance"],
+      ["Screenshots", "A demo student with made-up marks"],
       ["Built with", "Next.js 16, Prisma 7, Auth.js, Postgres"],
       ["Licence", "MIT"],
     ],
-    shots: shots("cortex", [1, "Sign-in page"]),
+    shots: shots("cortex", [1, "Dashboard"], [2, "What-if lab"], [3, "Attendance"], [4, "Timetable"]),
     site: "https://cortexlms.vercel.app",
     repo: github("Cortex"),
   },
@@ -422,6 +423,6 @@ export const SHOPS: Shop[] = [
   },
 ];
 
-export const shopBySlug = (slug: string) => SHOPS.find((s) => s.slug === slug);
+export const projectBySlug = (slug: string) => PROJECTS.find((s) => s.slug === slug);
 
-export const FIRST_SHOTS = Object.fromEntries(SHOPS.map((s) => [s.slug, s.shots[0].close])) as Record<ShopSlug, string>;
+export const FIRST_SHOTS = Object.fromEntries(PROJECTS.map((s) => [s.slug, s.shots[0].close])) as Record<ShopSlug, string>;

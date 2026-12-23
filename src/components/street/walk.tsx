@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { SHOPS, shopBySlug } from "@/content/shops";
+import { PROJECTS, projectBySlug } from "@/content/projects";
 import { STOPS } from "@/street/layout";
 import { Bumper } from "./bumper";
 import { Contact } from "./contact";
@@ -73,13 +73,13 @@ export function Walk() {
     }
     const index = STOPS.findIndex((s) => s.id === hit.id);
     if (index !== active) goTo(index);
-    else if (shopBySlug(hit.id)) router.push(`/shop/${hit.id}/`);
+    else if (projectBySlug(hit.id)) router.push(`/street/${hit.id}/`);
   };
 
   const hover = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
     const hit = pick(e.clientX, e.clientY);
-    const useful = hit && (hit.kind === "kite" || STOPS[active].id !== hit.id || shopBySlug(hit.id));
+    const useful = hit && (hit.kind === "kite" || STOPS[active].id !== hit.id || projectBySlug(hit.id));
     e.currentTarget.style.cursor = useful ? "pointer" : "";
   };
 
@@ -97,12 +97,12 @@ export function Walk() {
           Scroll to walk down the street
         </p>
 
-        {SHOPS.map((shop, i) => (
+        {PROJECTS.map((shop, i) => (
           <Notice key={shop.slug} index={i + 1} active={active} flat={flat} goTo={goTo}>
             <Handbill seed={i} paper={shop.paper} ink={shop.ink} title={shop.name} strip={shop.trade}>
               <p>{shop.line}</p>
               <div className={css.actions}>
-                <Link href={`/shop/${shop.slug}/`} className={css.main}>
+                <Link href={`/street/${shop.slug}/`} className={css.main}>
                   Step inside<span className="sr-only"> {shop.name}</span>
                 </Link>
                 <a href={shop.site}>
