@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<title>Paint shop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Rakkas&family=Yatra+One&family=Shrikhand&family=Anek+Latin:wdth,wght@75..125,100..800&family=Noto+Nastaliq+Urdu:wght@400;700&family=Bowlby+One&family=Chango&family=Galada&family=Rozha+One&family=Baloo+Bhaijaan+2:wght@800&family=Bungee&display=block" />
+<style>
+  body { margin: 0; }
+  section { position: relative; overflow: hidden; margin-bottom: 20px; }
+  .e { position: absolute; display: block; box-sizing: border-box; }
+  .paint { position: absolute; inset: 0; display: flex; align-items: center; gap: 44px; padding: 0 74px; box-sizing: border-box; filter: url(#hand); }
+  .motif { width: 178px; height: 178px; flex: none; }
+  .lat { display: flex; flex-direction: column; flex: 1; }
+  .lat b { font-weight: 800; line-height: 1; white-space: nowrap; font-stretch: 100%; }
+  .lat span { font: 700 41px/1.2 "Anek Latin"; margin-top: 8px; white-space: nowrap; }
+  .urdu { direction: rtl; text-align: right; font-family: "Noto Nastaliq Urdu"; white-space: nowrap; }
+  .urdu b { display: block; font-size: 78px; line-height: 1.8; font-weight: 700; }
+  .urdu span { display: block; font-size: 33px; line-height: 1.7; margin-top: 6px; }
+  .sh { flex-direction: column; justify-content: center; gap: 0; }
+  .sh svg { width: 230px; height: 230px; }
+  .sh b { font-size: 70px; line-height: 1.9; }
+  .slats { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(255,255,255,.2) 0 3px, rgba(0,0,0,0) 3px 11px, rgba(0,0,0,.34) 13px 16px); }
+  .wear { position: absolute; inset: 0; filter: url(#worn); mix-blend-mode: multiply; background: #fff; opacity: .34; }
+  .wash { position: absolute; inset: 24px; background: #f7f1df; filter: url(#rough); }
+  .hw { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+  .hw b { font-weight: 400; position: absolute; }
+  .hw .u { font: 700 200px/1.9 "Noto Nastaliq Urdu"; color: #14508c; right: 130px; top: 6px; direction: rtl; }
+  .hw .n1, .hw .n2 { font: 400 500px/1 Lalezar; color: #d22c22; left: 110px; text-shadow: 6px 6px 0 #f4c21b, 12px 12px 0 #f4c21b, 18px 18px 0 #f4c21b, 21px 21px 0 #191816; letter-spacing: -6px; }
+  .hw .n1 { top: 370px; } .hw .n2 { top: 760px; }
+  .ribbon { position: absolute; left: 90px; right: 90px; top: 1200px; background: #14508c; color: #fff; font: 700 86px/150px "Anek Latin"; text-align: center; }
+  .row { position: absolute; left: 90px; right: 90px; top: 1376px; font: 600 66px/1.2 "Anek Latin"; color: #191816; text-align: center; }
+  .poster { position: absolute; width: 190px; height: 238px; padding: 9px; box-sizing: border-box; box-shadow: 1px 2px 3px rgba(0,0,0,.35); }
+  .poster img { width: 172px; height: 172px; object-fit: cover; display: block; }
+  .poster b { display: block; font: 800 23px/44px "Anek Latin"; font-stretch: 78%; color: #fff; white-space: nowrap; overflow: hidden; }
+</style>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="5" /></filter>
+    <filter id="worn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".03 .06" numOctaves="4" seed="9" /><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0 1" result="w" /><feTurbulence type="fractalNoise" baseFrequency=".03 .06" numOctaves="4" seed="9" /><feColorMatrix values="1.7 0 0 0 .02  1.7 0 0 0 0  1.7 0 0 0 -.03  0 0 0 0 1" /></filter>
+    <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="2" /><feDisplacementMap in="SourceGraphic" scale="26" /></filter>
+  </svg>
+  <script src="thumbs.js"></script>
+  <script src="signs.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+
+      - name: No AI attribution in commit history
+        run: |
+          if git log --format='%an%n%ae%n%B' | grep -iE 'claude|anthropic|co-authored-by'; then
+            echo "AI attribution found in commit history"
+            exit 1
+          fi

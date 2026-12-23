@@ -1,0 +1,243 @@
+.street {
+  position: relative;
+  height: calc(var(--step) * 14 + 100svh);
+}
+
+.anchor {
+  position: absolute;
+  left: 0;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* The name is painted on the wall in the scene, so this copy is for screen readers. */
+.intro {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--bumper) + 22px);
+  translate: -50% 0;
+  font-family: var(--font-sign), sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: #fffbe9;
+  -webkit-text-stroke: 5px var(--soot);
+  paint-order: stroke fill;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.hint[data-active] {
+  opacity: 1;
+}
+
+/* On a wide screen the kerb runs right behind it, so sit on the pavement. */
+@media (min-aspect-ratio: 21/20) {
+  .hint {
+    bottom: calc(var(--bumper) + 7.5vh);
+  }
+}
+
+/* Each notice hangs next to its shop and slides past with it. */
+.notice {
+  position: absolute;
+  left: clamp(20px, 4.4vw, 84px);
+  bottom: calc(var(--bumper) + 6.5vh);
+  width: min(400px, 33vw);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s;
+}
+
+.notice[data-active] {
+  transform: translateX(calc((var(--at) - var(--x)) * var(--s) * 1px));
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.notice > :first-child {
+  scale: 0.93;
+  transition: scale 0.32s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+
+.notice[data-active] > :first-child {
+  scale: 1;
+}
+
+.picture {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.actions a {
+  padding: 9px 16px 8px;
+  border: 2.5px solid var(--ink);
+  font-weight: 700;
+  font-stretch: 88%;
+  text-decoration: none;
+  transition: translate 0.12s, box-shadow 0.12s;
+}
+
+.actions a:hover {
+  translate: -2px -3px;
+  box-shadow: 2px 3px 0 var(--ink);
+}
+
+.actions a:active {
+  translate: 0 0;
+  box-shadow: none;
+}
+
+.actions .main {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.actions .main:hover {
+  box-shadow: 2px 3px 0 #fff8;
+}
+
+.cut {
+  position: absolute;
+  translate: -50% -110%;
+  font-family: var(--font-sign), sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1;
+  color: var(--yellow);
+  -webkit-text-stroke: 8px #7a1512;
+  paint-order: stroke fill;
+  pointer-events: none;
+  animation: shout 1.4s both;
+}
+
+@keyframes shout {
+  0% {
+    scale: 0.4;
+    rotate: -14deg;
+  }
+  14% {
+    scale: 1.12;
+    rotate: -7deg;
+  }
+  22%,
+  70% {
+    scale: 1;
+    rotate: -7deg;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -50% -190%;
+    rotate: -7deg;
+  }
+}
+
+@media (max-aspect-ratio: 21/20) {
+  .notice {
+    left: 12px;
+    right: 12px;
+    bottom: calc(var(--bumper) + 12px);
+    width: auto;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .actions {
+    margin-top: 12px;
+  }
+}
+
+/* Short landscape windows: keep the paper clear of the top links. */
+@media (max-height: 560px) and (min-aspect-ratio: 21/20) {
+  .notice {
+    bottom: calc(var(--bumper) + 10px);
+    width: min(340px, 40vw);
+    zoom: 0.86;
+  }
+}
+
+/* No WebGL or no JavaScript: a plain page of notices with a picture beside each one. */
+.street[data-flat],
+:global(html:not([data-js])) .street {
+  height: auto;
+
+  .stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+    display: grid;
+    gap: 40px;
+    padding: 110px clamp(16px, 5vw, 72px) 60px;
+  }
+
+  .intro {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    max-width: 34ch;
+    font-size: 1.35rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(3.6rem, 12vw, 9rem);
+    color: var(--red);
+    text-shadow: 0.05em 0.05em 0 var(--yellow);
+  }
+
+  .hint,
+  .map {
+    display: none;
+  }
+
+  .notice {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    display: grid;
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+  }
+
+  .notice > :first-child {
+    scale: 1;
+  }
+
+  .picture {
+    display: block;
+    max-width: 760px;
+    border: 10px solid var(--soot);
+  }
+
+  @media (max-width: 860px) {
+    .notice {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

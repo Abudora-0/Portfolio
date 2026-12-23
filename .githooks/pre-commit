@@ -1,0 +1,5 @@
+#!/bin/sh
+# Tracked pre-commit hook, wired in via `npm run prepare` (git config core.hooksPath .githooks).
+# No dependency on husky or any other package.
+
+npm run check:emdash && npm run check:clean

@@ -1,0 +1,51 @@
+.mail {
+  display: flex;
+  margin: 16px 0 14px;
+  border: 2.5px solid var(--ink);
+  font-weight: 700;
+}
+
+.mail a {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px 7px;
+  font-stretch: 82%;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.mail a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mail button {
+  min-width: 82px;
+  padding: 8px 12px 7px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.mail button:hover {
+  background: color-mix(in srgb, var(--ink), #fff 18%);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.links a {
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.links a:hover {
+  text-decoration-thickness: 4px;
+}

@@ -1,0 +1,129 @@
+.bumper {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--bumper);
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(18px, 4vw, 64px);
+  padding: 0 clamp(20px, 4.4vw, 84px) 10px;
+  background: var(--soot);
+}
+
+/* Painted scallops, the way truck bumpers are finished. */
+.fringe {
+  position: absolute;
+  inset: -9px 0 auto;
+  height: 18px;
+  background:
+    radial-gradient(circle at 50% 100%, var(--yellow) 0 4px, var(--red) 4.5px 9px, #0000 9.5px) 0 0 / 40px 10px repeat-x,
+    radial-gradient(circle at 50% 100%, #fff 0 4px, var(--teal) 4.5px 9px, #0000 9.5px) 20px 0 / 40px 10px repeat-x,
+    linear-gradient(var(--yellow) 0 0) 0 9px / 100% 3px no-repeat;
+}
+
+.map {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  max-width: 860px;
+  height: 100%;
+}
+
+.map button {
+  position: relative;
+  display: grid;
+  align-items: end;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+}
+
+.map button > i {
+  display: block;
+  height: 20px;
+  border-bottom: 3px solid #fff3;
+  background: var(--c);
+  transition: height 0.18s;
+}
+
+.map i[data-roof="1"] {
+  clip-path: polygon(0 5px, 50% 0, 100% 5px, 100% 100%, 0 100%);
+}
+
+.map i[data-roof="2"] {
+  clip-path: polygon(0 4px, 18% 4px, 18% 0, 82% 0, 82% 4px, 100% 4px, 100% 100%, 0 100%);
+}
+
+.map i[data-roof="3"] {
+  border-radius: 7px 7px 0 0;
+}
+
+.map button:hover > i,
+.map button[aria-current] > i {
+  height: 27px;
+}
+
+.map button[aria-current] > i {
+  border-bottom-color: #fff;
+}
+
+.map button span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  translate: -50% 0;
+  padding: 4px 10px 3px;
+  background: var(--soot);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.map button:first-of-type span {
+  left: 0;
+  translate: 0 0;
+}
+
+.map button:hover span,
+.map button:focus-visible span {
+  opacity: 1;
+}
+
+.map button:focus-visible {
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.here {
+  position: absolute;
+  z-index: 1;
+  left: calc((var(--p, 0) + 0.5) / 15 * 100%);
+  bottom: 27px;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .bumper {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 10px 8px;
+  }
+
+  .map button {
+    padding: 0 1px;
+  }
+
+  .map button span {
+    display: none;
+  }
+
+  .here {
+    width: 28px;
+    height: 20px;
+  }
+}

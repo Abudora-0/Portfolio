@@ -1,0 +1,37 @@
+.shots {
+  margin: 26px 0 4px;
+}
+
+.shots > img {
+  margin-bottom: 12px;
+  border: 3px solid var(--ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 10px;
+}
+
+.row button {
+  padding: 0;
+  border: 3px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.94rem;
+  font-stretch: 86%;
+  line-height: 1.9;
+  text-align: center;
+  transition: translate 0.12s, box-shadow 0.12s;
+}
+
+.row button:hover {
+  translate: 0 -3px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.row button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}

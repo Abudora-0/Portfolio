@@ -1,0 +1,76 @@
+.scene {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+  z-index: 0;
+}
+
+.scene[data-phase="flat"] {
+  display: none;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+}
+
+/* The page opens the way a shop does. */
+.shutter {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(#0000 0 21px, #0006 24px, #0000 26px, #ffffff24 28px, #0000 32px 34px),
+    var(--green);
+  box-shadow: 0 12px 0 #083c2e;
+  transition: transform 1.15s cubic-bezier(0.62, 0.02, 0.3, 1);
+  will-change: transform;
+}
+
+.shutter[data-phase="open"],
+.shutter[data-phase="flat"] {
+  transform: translateY(calc(-100% - 14px));
+  visibility: hidden;
+  transition:
+    transform 1.15s cubic-bezier(0.62, 0.02, 0.3, 1),
+    visibility 0s 1.15s;
+}
+
+.lettering {
+  display: grid;
+  justify-items: center;
+  font-family: var(--font-sign), sans-serif;
+  color: var(--yellow);
+  mix-blend-mode: hard-light;
+  text-align: center;
+}
+
+.lettering b {
+  font-size: clamp(5rem, 19vw, 17rem);
+  font-weight: 400;
+  line-height: 0.8;
+}
+
+.lettering span {
+  font-size: clamp(1.4rem, 3.4vw, 2.8rem);
+  color: var(--limewash);
+}
+
+.handle {
+  position: absolute;
+  bottom: 34px;
+  width: 150px;
+  height: 14px;
+  border-radius: 7px;
+  background: #c9ccd2;
+  box-shadow: 0 5px 0 #0005;
+}
