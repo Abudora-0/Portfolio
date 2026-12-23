@@ -35,3 +35,20 @@
   background: var(--ink);
   color: #fff;
 }
+
+.enlarge {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 16px 8px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  font-stretch: 90%;
+  transition: translate 0.12s, box-shadow 0.12s;
+}
+
+.enlarge:hover {
+  translate: 0 -3px;
+  box-shadow: 0 4px 0 var(--ink);
+}

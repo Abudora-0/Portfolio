@@ -2,11 +2,11 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { Kit, Shade, random } from "./kit";
 import { archShape, awning, roofline, shelves, upperFloor, type FacadeColors, type Goods, type Upper } from "./facade";
-import { decal, type Paints } from "./materials";
+import { decal, display, type Paints } from "./materials";
 import { PROPS, chair, charpai, crate, ladder } from "./props";
 import { SHOP_WIDTH, type ShopSlug } from "./layout";
 
-export const SCREEN = { w: 3.72, h: 2.325, y: 1.9, z: -0.42 };
+export const SCREEN = { w: 3.9, h: 2.194, y: 1.9, z: -0.42 };
 
 const OPEN_W = 4.94;
 const FLOOR = 0.3;
@@ -144,8 +144,7 @@ export function shop(slug: Exclude<ShopSlug, "hidayah">, seed: number, paints: P
   sign.rotation.x = 0.07;
   group.add(sign);
 
-  const screenMaterial = new THREE.MeshBasicMaterial({ color: "#1a1715" });
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(SCREEN.w, SCREEN.h), screenMaterial);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(SCREEN.w, SCREEN.h), display());
   screen.position.set(0, SCREEN.y, SCREEN.z);
   group.add(screen);
 
@@ -253,7 +252,7 @@ export function gateway(paints: Paints): Building {
   group.add(mesh(brick.build(), paints.brick), mesh(tile.build(), paints.tile), mesh(solid.build(), paints.solid));
   group.add(mesh(inside.build(), paints.inside, false, false), mesh(shade.build(), paints.shade, false, false));
 
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(SCREEN.w, SCREEN.h), new THREE.MeshBasicMaterial({ color: "#1a1715" }));
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(SCREEN.w, SCREEN.h), display());
   screen.position.set(0, SCREEN.y, SCREEN.z - 0.64);
   group.add(screen);
 

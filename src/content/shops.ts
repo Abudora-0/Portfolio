@@ -1,5 +1,13 @@
 import type { ShopSlug } from "@/street/layout";
 
+export interface Shot {
+  /** The whole window. */
+  src: string;
+  /** A readable part of it, for small places. */
+  close: string;
+  label: string;
+}
+
 export interface Shop {
   slug: ShopSlug;
   name: string;
@@ -17,13 +25,13 @@ export interface Shop {
   hard: { title: string; body: string[] };
   limits: string;
   particulars: [string, string][];
-  shots: { src: string; label: string }[];
+  shots: Shot[];
   site: string;
   repo?: string;
 }
 
 const github = (repo: string) => `https://github.com/Abudora-0/${repo}`;
-const shots = (slug: ShopSlug, ...labels: [number, string][]) => labels.map(([n, label]) => ({ src: `/shots/${slug}/${n}.webp`, label }));
+const shots = (slug: ShopSlug, ...labels: [number, string][]) => labels.map(([n, label]): Shot => ({ src: `/shots/${slug}/${n}.webp`, close: `/shots/${slug}/${n}-close.webp`, label }));
 
 export const SHOPS: Shop[] = [
   {
@@ -88,7 +96,7 @@ export const SHOPS: Shop[] = [
       ["Version", "0.3.0"],
       ["Licence", "MIT"],
     ],
-    shots: shots("fettle", [1, "Disk space"], [2, "Overview"], [3, "Battery"]),
+    shots: shots("fettle", [2, "Overview"], [1, "Disk space"], [3, "Battery"]),
     site: "https://fettle-sable.vercel.app",
     repo: github("Fettle"),
   },
@@ -416,4 +424,4 @@ export const SHOPS: Shop[] = [
 
 export const shopBySlug = (slug: string) => SHOPS.find((s) => s.slug === slug);
 
-export const FIRST_SHOTS = Object.fromEntries(SHOPS.map((s) => [s.slug, s.shots[0].src])) as Record<ShopSlug, string>;
+export const FIRST_SHOTS = Object.fromEntries(SHOPS.map((s) => [s.slug, s.shots[0].close])) as Record<ShopSlug, string>;

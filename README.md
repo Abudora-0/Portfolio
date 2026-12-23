@@ -42,6 +42,7 @@ npm run dev
 | `npm run preview` | Builds, then serves `out/` on port 3000. Faster than dev |
 | `npm run check` | House style, lint and types |
 | `npm run paint` | Repaints the signs in `public/street/`. Needs Microsoft Edge. Add an id to repaint just that one |
+| `npm run crop` | Cuts the close-ups shown in the shops from the full screenshots in `public/shots/` |
 
 ## Where things are
 

@@ -1,0 +1,86 @@
+.viewer {
+  /* As wide as the window, unless that makes a 16:10 picture too tall. */
+  width: min(96vw, 1920px, calc((100svh - 96px) * 1.6));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--soot);
+  color: #fff;
+  box-shadow: 0 0 0 8px var(--soot), 0 30px 60px #000a;
+}
+
+.viewer::backdrop {
+  background: #0a0c0edb;
+}
+
+.picture {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--paper) #0000;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bar button {
+  padding: 8px 16px 6px;
+  border: 2.5px solid var(--paper);
+  background: none;
+  color: var(--paper);
+  font-weight: 700;
+  font-stretch: 88%;
+}
+
+.bar button:hover {
+  background: #ffffff1f;
+}
+
+.bar button[aria-pressed="true"],
+.bar .close {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.bar .close:hover {
+  background: #fff;
+}
+
+.bar button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* A whole window is unreadable at phone width, so let it be dragged around. */
+@media (max-width: 760px) {
+  .viewer {
+    width: 100vw;
+  }
+
+  .picture img {
+    width: 900px;
+    max-width: none;
+  }
+
+  .bar {
+    padding: 10px 10px 4px;
+  }
+}

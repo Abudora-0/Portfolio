@@ -81,6 +81,21 @@ export class Paints {
   }
 }
 
+/**
+ * A shop's screen. It keeps the colours of the app, whatever the light outside,
+ * and samples a slightly sharper mip than usual so small text holds together.
+ */
+export function display() {
+  const m = new THREE.MeshBasicMaterial({ color: "#1a1715", toneMapped: false });
+  m.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <map_fragment>",
+      "#ifdef USE_MAP\n  diffuseColor *= texture2D(map, vMapUv, -0.8);\n#endif",
+    );
+  };
+  return m;
+}
+
 /** Cells of public/street/decals.webp, in pixels from the top left of a 1024 sheet. */
 const DECALS = {
   credit: [0, 0, 512, 256],

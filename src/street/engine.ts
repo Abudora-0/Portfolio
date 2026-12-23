@@ -77,13 +77,17 @@ export class StreetEngine {
   private ready = false;
   private born = performance.now();
   private slow = 0;
+  /** Resolution when standing still, and the one the machine can manage while walking. */
+  private sharp: number;
+  private pace: number;
   private dpr: number;
+  private walkedAt = 0;
   private screens = new Map<string, THREE.Texture>();
 
   constructor(private options: EngineOptions) {
     const { canvas } = options;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-    this.dpr = Math.min(window.devicePixelRatio, 1.5);
+    this.sharp = this.pace = this.dpr = Math.min(window.devicePixelRatio, 2);
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.toneMappingExposure = 1.05;
     this.renderer.shadowMap.enabled = true;
@@ -352,11 +356,15 @@ export class StreetEngine {
     const riding = Math.abs(ride - this.rideX) > 0.0004;
     this.rideX = ride;
 
-    this.settled = moving < 0.0004 && !riding && !relit;
+    const walking = moving >= 0.0004 || riding;
+    this.settled = !walking && !relit;
+    if (walking) this.walkedAt = now;
+    this.setResolution(now - this.walkedAt < 180 ? this.pace : this.sharp);
     // Full rate while something is happening, a gentle tick for the kites otherwise.
     const idle = this.settled && !this.dirty && this.ready;
-    if (idle && (calm || now - this.lastDraw < 32)) return;
-    this.watchPace(idle ? 0 : now - this.lastDraw);
+    const rest = this.pace < this.sharp ? 64 : 32;
+    if (idle && (calm || now - this.lastDraw < rest)) return;
+    if (walking && this.ready) this.watchPace(now - this.lastDraw);
     this.lastDraw = now;
     this.dirty = false;
     this.draw(time, dt);
@@ -377,15 +385,21 @@ export class StreetEngine {
     this.stock(next);
   }
 
-  /** Drops the resolution if the machine cannot keep up. */
+  /** Lowers the walking resolution if the machine cannot keep up. */
   private watchPace(ms: number) {
-    if (ms < 1 || ms > 400) return;
-    this.slow = this.slow * 0.94 + (ms > 30 ? 1 : 0) * 0.06;
-    if (this.slow > 0.7 && this.dpr > 0.7) {
-      this.dpr = Math.max(0.7, this.dpr - 0.2);
+    if (ms > 400) return;
+    this.slow = this.slow * 0.94 + (ms > 22 ? 1 : 0) * 0.06;
+    if (this.slow > 0.45 && this.pace > 0.8) {
+      this.pace = Math.max(0.8, this.pace - 0.2);
       this.slow = 0;
-      this.resize();
     }
+  }
+
+  private setResolution(dpr: number) {
+    if (dpr === this.dpr) return;
+    this.dpr = dpr;
+    this.renderer.setPixelRatio(dpr);
+    this.dirty = true;
   }
 
   private draw(time: number, dt: number) {
