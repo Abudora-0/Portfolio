@@ -102,8 +102,8 @@ export default function Home() {
             <h2 id="street-title">There&apos;s a 3D version of this site</h2>
             <div>
               <p>
-                It&apos;s a shopping street in Lahore, drawn live in your browser. Every project is a shop with a hand-painted sign, and the light follows the real time
-                here. All {DIRECTORY.length} of my projects are on a wall at the end.
+                It&apos;s a shopping street in Lahore, drawn live in your browser. Twelve of my projects are shops with hand-painted signs, and the light follows the real
+                time here. All {DIRECTORY.length} are on a wall at the end.
               </p>
               <Link href="/street/" className={css.walk}>
                 Walk down the street

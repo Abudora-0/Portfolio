@@ -128,3 +128,10 @@
     display: grid;
   }
 }
+
+/* The street plates fill the top row, so the clock hangs under them. */
+@media (max-width: 420px) {
+  .hours {
+    top: calc(var(--bumper) - 100svh + 60px);
+  }
+}

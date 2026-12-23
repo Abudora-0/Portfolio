@@ -34,7 +34,7 @@ const PICKS: {
   {
     slug: "quadra",
     short: "Coding workbench for students",
-    proof: "Eight languages, four databases and a debugger in a 7 MB download. Compilers come as separate packs, each checked against a pinned checksum before it is unpacked.",
+    proof: "Eight languages, four databases and a debugger in a 7\u00a0MB download. Compilers come as separate packs, each checked against a pinned checksum before it is unpacked.",
     wide: true,
     ground: "paper",
   },
@@ -53,7 +53,7 @@ const PICKS: {
   {
     slug: "fettle",
     short: "Laptop care from the tray",
-    proof: "The window is destroyed when you close it, so only about 2 MB stays in memory. Jobs that need admin rights live in a separate helper that quits after a minute.",
+    proof: "The window is destroyed when you close it, so only about 2\u00a0MB stays in memory. Jobs that need admin rights live in a separate helper that quits after a minute.",
     wide: true,
     ground: "ink",
   },

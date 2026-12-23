@@ -93,7 +93,7 @@ export function Directory() {
         </ul>
       ) : (
         <p className={css.none}>
-          Nothing on the wall matches “{query}”.{" "}
+          Nothing on the wall matches &quot;{query}&quot;.{" "}
           <button
             type="button"
             onClick={() => {

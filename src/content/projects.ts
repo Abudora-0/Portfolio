@@ -48,9 +48,9 @@ export const PROJECTS: Project[] = [
       "It runs eight languages and steps through five of them in a debugger. It opens SQLite, MySQL, MongoDB and SQL Server, and draws the ER diagram of whichever database is open. Finished work exports as a PDF with your name and registration number at the top.",
     ],
     hard: {
-      title: "Keeping it at 7 MB",
+      title: "Keeping it at 7\u00a0MB",
       body: [
-        "Compilers and database servers are big. MongoDB alone is 874 MB. So they are separate packs, added only when a course needs them, and the app itself stays a 7 MB download.",
+        "Compilers and database servers are big. MongoDB alone is 874\u00a0MB. So they are separate packs, added only when a course needs them, and the app itself stays a 7\u00a0MB download.",
         "Each pack comes straight from its publisher and is checked against a pinned checksum before it is unpacked. If the PC already has a compiler, Quadra uses that one.",
       ],
     },
@@ -83,15 +83,15 @@ export const PROJECTS: Project[] = [
     hard: {
       title: "Two megabytes, and no admin rights",
       body: [
-        "A tool that watches your laptop should not slow it down. The window is created when you open it and destroyed when you close it, so only about 2 MB stays in memory.",
+        "A tool that watches your laptop should not slow it down. The window is created when you open it and destroyed when you close it, so only about 2\u00a0MB stays in memory.",
         "Charge limits and raw drive data need admin rights, so those jobs live in a separate helper program. It talks to the app over a pipe that only your account can open, and it quits after a minute.",
       ],
     },
     limits: "Charge limits depend on the laptop's firmware, and Dell is the only make tested so far.",
     particulars: [
       ["Watches", "Battery, drives, disk space"],
-      ["Idle memory", "About 2 MB"],
-      ["Installer", "2.4 MB"],
+      ["Idle memory", "About 2\u00a0MB"],
+      ["Installer", "2.4\u00a0MB"],
       ["Built with", "Tauri 2, Rust, React, TypeScript"],
       ["Version", "0.3.0"],
       ["Licence", "MIT"],
@@ -119,11 +119,11 @@ export const PROJECTS: Project[] = [
         "Video plays through libmpv, the library behind the mpv player. PDFs go through PDF.js. Photos have their own editor. The work was in making the three feel like one app, while each hides everything the other two need.",
       ],
     },
-    limits: "Photo editing covers every format it opens except SVG. The installer is 35 MB, and most of that is the video library.",
+    limits: "Photo editing covers every format it opens except SVG. The installer is 35\u00a0MB, and most of that is the video library.",
     particulars: [
       ["Opens", "MKV, MP4, WebM, AVI, MOV, JPG, PNG, GIF, WebP, SVG, PDF"],
-      ["Memory", "About 120 MB with a photo open"],
-      ["Installer", "35 MB"],
+      ["Memory", "About 120\u00a0MB with a photo open"],
+      ["Installer", "35\u00a0MB"],
       ["Built with", "Tauri 2, Rust, Svelte 5, libmpv, PDF.js"],
       ["Version", "1.2.0, December 2026"],
       ["Licence", "MIT"],
@@ -156,7 +156,7 @@ export const PROJECTS: Project[] = [
     particulars: [
       ["Reads", "Almost anything FFmpeg can open"],
       ["Instant replay", "Last 15 seconds to 2 minutes"],
-      ["Fits a size", "10, 16, 25, 50 MB or your own"],
+      ["Fits a size", "10, 16, 25, 50\u00a0MB or your own"],
       ["Built with", "Tauri, Rust, FFmpeg"],
       ["Runs on", "Windows 10 (2004) and 11"],
     ],
@@ -187,7 +187,7 @@ export const PROJECTS: Project[] = [
     particulars: [
       ["Notices changes", "Within about two seconds"],
       ["GitHub accounts", "Several, picked per repo"],
-      ["Installer", "4.5 MB"],
+      ["Installer", "4.5\u00a0MB"],
       ["Built with", "Tauri 2, Rust, React, TypeScript"],
       ["Version", "1.1.0"],
     ],
@@ -274,7 +274,7 @@ export const PROJECTS: Project[] = [
     hard: {
       title: "Always running, never noticed",
       body: [
-        "Something that listens to every key press has to be close to free. The part that stays running is plain Rust, uses about 6 MB of memory, and takes no measurable CPU while idle. The wheel appears 20 to 70 milliseconds after it is called.",
+        "Something that listens to every key press has to be close to free. The part that stays running is plain Rust, uses about 6\u00a0MB of memory, and takes no measurable CPU while idle. The wheel appears 20 to 70 milliseconds after it is called.",
         "It searches every drive through a small index it builds itself, and it never touches the network.",
       ],
     },
@@ -282,7 +282,7 @@ export const PROJECTS: Project[] = [
     particulars: [
       ["Numbers", "819"],
       ["On the wheel", "16 tools, in any order"],
-      ["Idle memory", "About 6 MB"],
+      ["Idle memory", "About 6\u00a0MB"],
       ["Built with", "Rust"],
       ["Version", "0.1.4"],
       ["Licence", "MIT"],
@@ -315,7 +315,7 @@ export const PROJECTS: Project[] = [
     particulars: [
       ["Works with", "Google Drive, MEGA, pCloud, Box"],
       ["Moves files with", "rclone"],
-      ["Installer", "21.8 MB"],
+      ["Installer", "21.8\u00a0MB"],
       ["Built with", "Tauri 2, Rust, React 19"],
       ["Version", "1.4.0"],
       ["Licence", "MIT"],
@@ -379,7 +379,7 @@ export const PROJECTS: Project[] = [
     limits: "It handles Node projects and plain HTML sites. Python and PHP servers are not picked up.",
     particulars: [
       ["Understands", "npm, pnpm, yarn, bun, monorepos"],
-      ["Installer", "3.6 MB"],
+      ["Installer", "3.6\u00a0MB"],
       ["Updates", "Signed and automatic"],
       ["Built with", "Tauri 2, Rust, React 19"],
       ["Version", "1.4.0"],

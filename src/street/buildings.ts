@@ -28,13 +28,13 @@ const SHOPS: Record<Exclude<ShopSlug, "hidayah">, ShopSpec> = {
   fettle: { wall: "#a9c7bb", trim: "#f3eee0", wood: "#5b4a8c", upper: "louvres", awning: ["#8f7ae0", "#f6f3ff"], goods: "bottles", room: "#dfeee6" },
   jhalak: { wall: "#cf8d92", trim: "#f6e3cf", wood: "#3a1c56", upper: "arches", goods: "frames", room: "#7d5aa6", decals: (d) => d.push(decal("basant", 0.52, 2.62, 1.75, 0.14)) },
   darzi: { wall: "#d9b9a0", trim: "#fff3dd", wood: "#27468c", upper: "balcony", awning: ["#2b27d9", "#dcf72c"], goods: "bolts", room: "#f2dcb8", decals: (d) => d.push(decal("credit", 0.66, 1.45, 0.53, -0.2)) },
-  warren: { wall: "#ffffff", brick: true, trim: "#f3e6c6", wood: "#4a7a36", upper: "louvres", goods: "files", room: "#e6def5", decals: (d) => d.push(decal("dealer", 1.2, 1.95, 5.0, 0.03)) },
+  warren: { wall: "#ffffff", brick: true, trim: "#f3e6c6", wood: "#4a7a36", upper: "louvres", goods: "files", room: "#e6def5", decals: (d) => d.push(decal("dealer", 1.2, 1.86, 5.0, 0.03)) },
   wakaru: { wall: "#7fa9a6", trim: "#f2e8d0", wood: "#8a2a1f", upper: "jharokha", awning: ["#cf3a29", "#14110f"], goods: "books", room: "#e8cfa3" },
   "aab-e-panah": { wall: "#e9e2d0", trim: "#5b8fae", wood: "#0b3c5d", upper: "arches", goods: "boxes", room: "#cfe3ea" },
   nonet: { wall: "#b7a3cf", trim: "#f7f1e4", wood: "#c8472f", upper: "balcony", goods: "phones", room: "#efe6cf", decals: (d) => d.push(decal("pco", 0.62, -2.02, 5.22, 0.03)) },
   binbo: { wall: "#ffffff", brick: true, trim: "#e9d9b0", wood: "#1f5fcf", upper: "arches", awning: ["#1f5fcf", "#f2b705"], goods: "boxes", room: "#ecd9a8" },
   cortex: { wall: "#dcc58f", trim: "#fff6e2", wood: "#8a1c3a", upper: "balcony", awning: ["#8a1c3a", "#f2cf8a"], goods: "files", room: "#f3e2c0" },
-  beacon: { wall: "#8db4c8", trim: "#f5efdc", wood: "#a8672c", upper: "louvres", goods: "bulbs", room: "#fff0c2", decals: (d) => d.push(decal("parking", 0.6, 2.42, 5.2, 0.03)) },
+  beacon: { wall: "#8db4c8", trim: "#f5efdc", wood: "#a8672c", upper: "louvres", goods: "bulbs", room: "#fff0c2", decals: (d) => d.push(decal("parking", 0.6, 2.12, 5.2, 0.03)) },
 };
 
 export interface Building {
@@ -307,7 +307,8 @@ export function mural(paints: Paints): Building {
     lamps.bar([x, H - 0.1, 0.1], [x, H + 0.1, 0.9], 0.03, "#30333a");
     lamps.cyl(0.24, 0.2, x, H - 0.12, 0.95, "#1f5c50", 0.35, 12);
   }
-  group.add(mesh(lamps.build(), paints.solid));
+  // No shadows, or they fall across the painted name.
+  group.add(mesh(lamps.build(), paints.solid, false));
   return { group };
 }
 
